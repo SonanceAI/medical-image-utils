@@ -3,8 +3,9 @@ from io import BytesIO
 import pydicom
 from pydicom.dataset import FileDataset, FileMetaDataset
 
-from medimgkit.format_detection import guess_type
+from medimgkit.format_detection import guess_extension, guess_type
 from medimgkit.io_utils import peek
+from medimgkit.nifti_utils import NIFTI_MIMES
 
 
 class TestFormatDetection:
@@ -41,3 +42,7 @@ class TestFormatDetection:
         mime_type, _ = guess_type(stream, force_magic=True)
 
         assert mime_type == "application/dicom"
+
+    def test_image_nifti_is_recognized_as_nifti_mime(self):
+        assert "image/nifti" in NIFTI_MIMES
+        assert guess_extension("image/nifti") == ".nii"

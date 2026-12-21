@@ -17,7 +17,7 @@ from medimgkit import GZIP_MIME_TYPES, ViewPlane
 _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_NIFTI_MIME = 'application/nifti'
-NIFTI_MIMES = ['application/x-nifti', 'image/x.nifti', 'application/nifti']
+NIFTI_MIMES = ['application/x-nifti', 'image/x.nifti', 'application/nifti', 'image/nifti']
 NIFTI_EXTENSIONS = ('.nii', '.hdr')
 DEFAULT_SLICE_PLANE: ViewPlane = 'axial'
 VALID_PLANES = frozenset({'axial', 'sagittal', 'coronal'})
